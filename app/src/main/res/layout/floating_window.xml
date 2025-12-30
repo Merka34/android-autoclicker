@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floatingWindow"
+    android:layout_width="60dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/floating_window_background"
+    android:padding="8dp">
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/arrow_all"
+        android:padding="10dp"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        />
+    <ImageButton
+        android:id="@+id/btnToggleClicker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/play_13"
+        android:background="@null"
+        android:padding="10dp"
+        android:scaleX="1.5"
+        android:scaleY="1.5"/>
+    <ImageButton
+        android:id="@+id/btnOptions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/settings_24"
+        android:background="@null"
+        android:padding="10dp"
+        android:scaleX="1.5"
+        android:scaleY="1.5"/>
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/close_22"
+        android:background="@null"
+        android:padding="10dp"
+        android:scaleX="1.5"
+        android:scaleY="1.5"/>
+<!--
+    <Button
+        android:id="@+id/btnToggleClicker"
+        android:layout_width="60dp"
+        android:background="#00000000"
+        android:padding="0dp"
+        android:layout_height="60dp"
+        android:drawableLeft="@drawable/play_13"
+        android:drawableTint="@color/black"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawableLeft="@drawable/settings_24"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnClose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawableLeft="@drawable/close_22"/>
+-->
+</LinearLayout>

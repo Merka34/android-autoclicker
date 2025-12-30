@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Intervalo de tiempo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Intervalo entre clicks:"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <EditText
+                android:id="@+id/etInterval"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="Ej: 1.5"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:backgroundTint="@color/primary"
+                android:padding="12dp"/>
+
+            <Spinner
+                android:id="@+id/spIntervalUnit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:padding="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Tipo de ciclo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ciclos:"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgCycleType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbInfinite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Infinito"
+                android:padding="8dp"/>
+
+            <RadioButton
+                android:id="@+id/rbLimited"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Limitado"
+                android:padding="8dp"/>
+
+        </RadioGroup>
+
+        <!-- Número máximo de clicks -->
+        <LinearLayout
+            android:id="@+id/llMaxClicks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            android:padding="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Máximo de clicks:"
+                android:layout_marginEnd="8dp"/>
+
+            <EditText
+                android:id="@+id/etMaxClicks"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="number"
+                android:hint="Ej: 100"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:backgroundTint="@color/primary"
+                android:padding="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Límite de tiempo -->
+        <CheckBox
+            android:id="@+id/cbTimeLimit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Finalizar por tiempo límite"
+            android:layout_marginBottom="8dp"
+            android:padding="8dp"/>
+
+        <LinearLayout
+            android:id="@+id/llTimeLimit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            android:padding="8dp">
+
+            <EditText
+                android:id="@+id/etTimeLimit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="Ej: 30"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:backgroundTint="@color/primary"
+                android:padding="8dp"/>
+
+            <Spinner
+                android:id="@+id/spTimeUnit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:padding="8dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
