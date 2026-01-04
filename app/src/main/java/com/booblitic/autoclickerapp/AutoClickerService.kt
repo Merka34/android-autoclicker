@@ -219,10 +219,6 @@ class AutoClickerService : AccessibilityService(), ConfigChangeListener {
         dispatchGesture(gestureDescription, null, null)
     }
 
-    private fun updatePositionText() {
-        tvPosition.text = "Posición: X=${clickX.toInt()}, Y=${clickY.toInt()}"
-    }
-
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         // Podemos monitorear eventos si es necesario
     }

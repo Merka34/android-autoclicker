@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoClicker</string>
+    <string name="accessibility_service_description">Automatic autoclicker service</string>
+
+    <string-array name="time_units">
+        <item>Milliseconds</item>
+        <item>Seconds</item>
+        <item>Minutes</item>
+    </string-array>
+
+    <string name="config_saved">Saved settings</string>
+    <string name="config_error">Error saving settings</string>
+    <string name="click_limit_reached">Click limit reached: %d</string>
+    <string name="time_limit_reached">Time limit reached: %ds</string>
+    <string name="active_window_floating">Activate Floating Window</string>
+    <string name="inactive_window_floating">Inactive Floating Window</string>
+    <string name="configure_accessibility">Configure Accessibility</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

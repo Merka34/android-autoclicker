@@ -7,18 +7,12 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_autoclicker"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_autoclicker"
         android:supportsRtl="true"
         android:theme="@style/Theme.AutoClicker"
         tools:targetApi="31">
-        <!--<activity
-            android:name=".DialogActivity"
-            android:theme="@style/Theme.Transparent"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:noHistory="true" />-->
         <activity
             android:name=".DialogActivity"
             android:theme="@style/TransparentDialog"

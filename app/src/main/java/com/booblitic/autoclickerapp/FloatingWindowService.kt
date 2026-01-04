@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.util.DisplayMetrics
 import android.view.*
 import android.widget.ImageButton
 import android.widget.Toast
@@ -35,6 +36,10 @@ class FloatingWindowService : Service() {
     private var clickCount = 0
     private var startTime: Long = 0
 
+    private var screenWidth = 0
+    private var screenHeight = 0
+    private var statusBarHeight = 0
+    private var navigationBarHeight = 0
 
     companion object {
         const val ACTION_HANG_UP = "com.example.autoclicker.ACTION_HANG_UP"
@@ -58,10 +63,8 @@ class FloatingWindowService : Service() {
         createFloatingWindow()
         createBubbleView()
 
-
         val filter = IntentFilter().apply {
             addAction(ACTION_HANG_UP)
-            // Agregar más acciones si es necesario
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -69,7 +72,44 @@ class FloatingWindowService : Service() {
         } else {
             registerReceiver(broadcastReceiver, filter)
         }
+
+        getScreenDimensions()
+
         isRunning = true
+    }
+
+    private fun getScreenDimensions() {
+        // Obtener dimensiones de pantalla
+        val displayMetrics = DisplayMetrics()
+        val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val defaultDisplay = windowManager.defaultDisplay
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val windowMetrics = windowManager.currentWindowMetrics
+            val bounds = windowMetrics.bounds
+            screenWidth = bounds.width()
+            screenHeight = bounds.height()
+        } else {
+            defaultDisplay.getMetrics(displayMetrics)
+            screenWidth = displayMetrics.widthPixels
+            screenHeight = displayMetrics.heightPixels
+        }
+
+        // Obtener altura de barra de estado
+        val resourceId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        statusBarHeight = if (resourceId > 0) {
+            resources.getDimensionPixelSize(resourceId)
+        } else {
+            0
+        }
+
+        // Obtener altura de barra de navegación
+        val navResourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        navigationBarHeight = if (navResourceId > 0) {
+            resources.getDimensionPixelSize(navResourceId)
+        } else {
+            0
+        }
     }
 
     private fun createFloatingWindow() {
@@ -104,36 +144,19 @@ class FloatingWindowService : Service() {
 
         btnToggleClicker = floatingView.findViewById(R.id.btnToggleClicker)
         btnClose = floatingView.findViewById(R.id.btnClose)
-        /*
-        btnToggleClicker.setOnClickListener {
-            isAutoClickerActive = !isAutoClickerActive
-            btnToggleClicker.setImageResource(if (isAutoClickerActive) R.drawable.pause_17 else R.drawable.play_13)
-            //btnToggleClicker.text = if (isAutoClickerActive) "Desactivar Clicker" else "Activar Clicker"
 
-            if (isAutoClickerActive) {
-                startAutoClicker()
-            } else {
-                stopAutoClicker()
-            }
-        }*/
-
-
-        // Configurar botones
         btnToggleClicker.setOnClickListener {
             toggleAutoClicker()
         }
 
         btnClose.setOnClickListener {
+            if(isAutoClickerActive)
+                stopAutoClicker()
             stopSelf()
         }
 
         btnOptions.setOnClickListener {
-            //showOptionsDialog()
             DialogActivity.startForOptions(this)
-        }
-
-        btnClose.setOnClickListener {
-            stopSelf()
         }
 
         // Hacer la ventana arrastrable
@@ -212,17 +235,24 @@ class FloatingWindowService : Service() {
                     MotionEvent.ACTION_MOVE -> {
                         bubbleParams.x = initialX + (event.rawX - initialTouchX).toInt()
                         bubbleParams.y = initialY + (event.rawY - initialTouchY).toInt()
+
+                        // Limitar a los bordes de la pantalla
+                        bubbleParams.x = bubbleParams.x.coerceIn(0, screenWidth - bubbleParams.width)
+                        bubbleParams.y = bubbleParams.y.coerceIn(
+                            statusBarHeight,
+                            screenHeight - navigationBarHeight - bubbleParams.height
+                        )
                         windowManager.updateViewLayout(bubbleView, bubbleParams)
 
-                        // Actualizar posición del click
-                        clickPositionX = bubbleParams.x + 50f // centro del círculo
-                        clickPositionY = bubbleParams.y + 50f
+                        // Calcular posición CENTRAL del círculo
+                        clickPositionX = bubbleParams.x + (bubbleParams.width / 2f)
+                        clickPositionY = bubbleParams.y + (bubbleParams.height / 2f)
                         return true
                     }
                     MotionEvent.ACTION_UP -> {
                         // Guardar posición final
-                        clickPositionX = bubbleParams.x + 50f
-                        clickPositionY = bubbleParams.y + 50f
+                        clickPositionX = bubbleParams.x + (bubbleParams.width / 2f)
+                        clickPositionY = bubbleParams.y + (bubbleParams.height / 2f)
                         return true
                     }
                 }
@@ -232,154 +262,24 @@ class FloatingWindowService : Service() {
 
         windowManager.addView(bubbleView, bubbleParams)
 
-        // Inicializar posición
-        clickPositionX = bubbleParams.x + 50f
-        clickPositionY = bubbleParams.y + 50f
+        clickPositionX = bubbleParams.x + (bubbleParams.width / 2f)
+        clickPositionY = bubbleParams.y + (bubbleParams.height / 2f)
     }
 
     private fun startAutoClicker() {
-        /*
-        Toast.makeText(this, "AutoClicker activado en: X=$clickPositionX, Y=$clickPositionY",
-            Toast.LENGTH_SHORT).show()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            if (AutoClickerService.isServiceActive()) {
-                AutoClickerService.stopClicking()
-            }
-            AutoClickerService.startClicking(clickPositionX, clickPositionY)
-        }*/
-
-
         val config = ConfigManager.getCurrentConfig()
         clickCount = 0
-        //startTime = System.currentTimeMillis()
         isAutoClickerActive = true
-
-        // Usar el intervalo de la configuración
-        //if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
         AutoClickerService.startClicking(clickPositionX, clickPositionY, config.interval)
-        //}
-
-        // Iniciar el ciclo de clicks
-        /*
-        handler.post(object : Runnable {
-            override fun run() {
-                if (!isAutoClickerActive) return
-
-                // Verificar límites
-                if (!checkLimits()) {
-                    stopAutoClicker()
-                    return
-                }
-
-                // Realizar click
-                performClick(clickPositionX, clickPositionY)
-                clickCount++
-
-                // Programar siguiente click
-                handler.postDelayed(this, config.interval)
-            }
-        })*/
     }
-
-/*    private fun stopAutoClicker() {
-        Toast.makeText(this, "AutoClicker desactivado", Toast.LENGTH_SHORT).show()
-        AutoClickerService.stopClicking()
-    }*/
-
     fun toggleAutoClicker() {
         if (isAutoClickerActive) {
             stopAutoClicker()
             btnToggleClicker.setImageResource(R.drawable.play_13)
-            //btnToggleClicker.text = "Activar Clicker"
         } else {
             startAutoClicker()
             btnToggleClicker.setImageResource(R.drawable.pause_17)
-            //btnToggleClicker.text = "Desactivar Clicker"
         }
-    }
-
-    private fun checkLimits(): Boolean {
-        val config = ConfigManager.getCurrentConfig()
-
-        // Verificar límite de clicks
-        if (!config.isInfinite && clickCount >= config.maxClicks) {
-            Toast.makeText(this, "Límite de clicks alcanzado: ${config.maxClicks}", Toast.LENGTH_SHORT).show()
-            return false
-        }
-
-        // Verificar límite de tiempo
-        if (config.useTimeLimit && config.timeLimit > 0) {
-            val elapsedSeconds = (System.currentTimeMillis() - startTime) / 1000
-            if (elapsedSeconds >= config.timeLimit) {
-                Toast.makeText(this, "Límite de tiempo alcanzado: ${config.timeLimit}s", Toast.LENGTH_SHORT).show()
-                return false
-            }
-        }
-
-        return true
-    }
-
-    private fun performClick(x: Float, y: Float) {
-        /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-
-        }*/
-        // Usar el servicio de accesibilidad para clicks
-        if (AutoClickerService.isServiceActive()) {
-            AutoClickerService.startClicking(x, y)
-        } else {
-            // Alternativa: usar InputManager (requiere permisos adicionales)
-            simulateClick(x, y)
-        }
-    }
-
-    private fun simulateClick(x: Float, y: Float) {
-        // Implementación básica de simulación de click
-        // Nota: Esto requiere permisos adicionales
-        try {
-            val path = Path()
-            path.moveTo(x, y)
-
-            val gestureDescription = GestureDescription.Builder()
-                .addStroke(GestureDescription.StrokeDescription(path, 0, 50))
-                .build()
-
-            // Esto solo funciona si el servicio de accesibilidad está activo
-            if (AutoClickerService.isServiceActive()) {
-                AutoClickerService.startClicking(x, y)
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun showOptionsDialog() {
-        // Necesitamos usar un handler para mostrar el diálogo desde un servicio
-        /*
-        Handler(Looper.getMainLooper()).post {
-            val optionsDialog = OptionsDialog()
-            optionsDialog.setConfigChangeListener { newConfig ->
-                // Actualizar configuración si el clicker está activo
-                if (isAutoClickerActive) {
-                    stopAutoClicker()
-                    startAutoClicker()
-                }
-            }
-
-            // Crear un contexto de actividad para mostrar el diálogo
-            val context = createPackageContext(packageName, Context.CONTEXT_IGNORE_SECURITY)
-            val fragmentManager = (context as? AppCompatActivity)?.supportFragmentManager
-
-            fragmentManager?.let {
-                optionsDialog.show(it, "options_dialog")
-            }
-        }*/
-
-        val intent = Intent(this, DialogActivity::class.java).apply {
-            putExtra(DialogActivity.EXTRA_DIALOG_TYPE, DialogActivity.DIALOG_OPTIONS)
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        }
-
-        startActivity(intent)
     }
 
     private fun stopAutoClicker() {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Contorno -->
+    <path
+        android:fillColor="#00630F"
+        android:pathData="
+            M25,25
+            L90,52
+            L64,63
+            L80,80
+            L68,90
+            L51,72
+            L34,87
+            Z" />
+
+    <!-- Relleno -->
+    <path
+        android:fillColor="#7BE08A"
+        android:pathData="
+            M28,28
+            L85,52
+            L60,62
+            L77,80
+            L68,87
+            L50,68
+            L36,82
+            Z" />
+
+</vector>

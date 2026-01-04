@@ -81,10 +81,10 @@ class MainActivity : AppCompatActivity() {
     private fun toggleFloatingWindow() {
         if (FloatingWindowService.isRunning) {
             stopService(Intent(this, FloatingWindowService::class.java))
-            btnToggleFloating.text = "Activar Ventana Flotante"
+            btnToggleFloating.text = getString(R.string.active_window_floating)
         } else {
             startService(Intent(this, FloatingWindowService::class.java))
-            btnToggleFloating.text = "Desactivar Ventana Flotante"
+            btnToggleFloating.text = getString(R.string.inactive_window_floating)
         }
     }
 
